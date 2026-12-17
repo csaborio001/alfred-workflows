@@ -1,0 +1,3 @@
+Script Editor Runner
+Keyword: scripts
+Bundle ID: org.csaborio.alfred.script-runner

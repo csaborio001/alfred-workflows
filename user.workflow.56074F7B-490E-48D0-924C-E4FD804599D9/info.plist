@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Bookmark Manager</string>
+	<key>bundleid</key>
+	<string>org.csaborio.alfred.bookmarks</string>
+	<key>createdby</key>
+	<string>Christian Saborio</string>
+	<key>description</key>
+	<string>Save links and open them in your preferred browser.</string>
+	<key>category</key>
+	<string>Internet</string>
+	<key>disabled</key>
+	<false/>
+	<key>version</key>
+	<string>1.1</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>uid</key>
+			<string>list</string>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>version</key>
+			<integer>3</integer>
+			<key>config</key>
+			<dict>
+				<key>keyword</key>
+				<string>bk</string>
+				<key>withspace</key>
+				<true/>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>queuedelaycustom</key>
+				<integer>1</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>title</key>
+				<string>Bookmarks</string>
+				<key>subtext</key>
+				<string>Browse bookmarks or add with bk add URL [TITLE]</string>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>/usr/bin/python3 -B bookmarks.py list "$@"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>type</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>concurrently</key>
+				<false/>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>action</string>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>version</key>
+			<integer>2</integer>
+			<key>config</key>
+			<dict>
+				<key>script</key>
+				<string>/usr/bin/python3 -B bookmarks.py action "$@"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>type</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>concurrently</key>
+				<false/>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>ua-delete</string>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>version</key>
+			<integer>1</integer>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptstext</key>
+				<false/>
+				<key>acceptsurls</key>
+				<true/>
+				<key>acceptsmulti</key>
+				<false/>
+				<key>name</key>
+				<string>Delete Bookmark</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>run-delete</string>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>version</key>
+			<integer>2</integer>
+			<key>config</key>
+			<dict>
+				<key>script</key>
+				<string>/usr/bin/python3 -B bookmarks.py delete "$@"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>type</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>concurrently</key>
+				<false/>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>ua-ff</string>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>version</key>
+			<integer>1</integer>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptstext</key>
+				<false/>
+				<key>acceptsurls</key>
+				<true/>
+				<key>acceptsmulti</key>
+				<false/>
+				<key>name</key>
+				<string>Open with FF</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>run-ff</string>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>version</key>
+			<integer>2</integer>
+			<key>config</key>
+			<dict>
+				<key>script</key>
+				<string>/usr/bin/python3 -B bookmarks.py ff "$@"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>type</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>concurrently</key>
+				<false/>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>ua-ffdev</string>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>version</key>
+			<integer>1</integer>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptstext</key>
+				<false/>
+				<key>acceptsurls</key>
+				<true/>
+				<key>acceptsmulti</key>
+				<false/>
+				<key>name</key>
+				<string>Open with FF Dev</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>run-ffdev</string>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>version</key>
+			<integer>2</integer>
+			<key>config</key>
+			<dict>
+				<key>script</key>
+				<string>/usr/bin/python3 -B bookmarks.py ffdev "$@"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>type</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>concurrently</key>
+				<false/>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>ua-chrome</string>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>version</key>
+			<integer>1</integer>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptstext</key>
+				<false/>
+				<key>acceptsurls</key>
+				<true/>
+				<key>acceptsmulti</key>
+				<false/>
+				<key>name</key>
+				<string>Open with Chrome</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>run-chrome</string>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>version</key>
+			<integer>2</integer>
+			<key>config</key>
+			<dict>
+				<key>script</key>
+				<string>/usr/bin/python3 -B bookmarks.py chrome "$@"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>type</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>concurrently</key>
+				<false/>
+			</dict>
+		</dict>
+	</array>
+	<key>connections</key>
+	<dict>
+		<key>list</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>action</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>ua-delete</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>run-delete</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>ua-ff</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>run-ff</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>ua-ffdev</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>run-ffdev</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>ua-chrome</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>run-chrome</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>uidata</key>
+	<dict>
+		<key>list</key>
+		<dict>
+			<key>xpos</key>
+			<integer>100</integer>
+			<key>ypos</key>
+			<integer>80</integer>
+		</dict>
+		<key>action</key>
+		<dict>
+			<key>xpos</key>
+			<integer>420</integer>
+			<key>ypos</key>
+			<integer>80</integer>
+		</dict>
+		<key>ua-delete</key>
+		<dict>
+			<key>xpos</key>
+			<integer>100</integer>
+			<key>ypos</key>
+			<integer>230</integer>
+		</dict>
+		<key>run-delete</key>
+		<dict>
+			<key>xpos</key>
+			<integer>420</integer>
+			<key>ypos</key>
+			<integer>230</integer>
+		</dict>
+		<key>ua-ff</key>
+		<dict>
+			<key>xpos</key>
+			<integer>100</integer>
+			<key>ypos</key>
+			<integer>380</integer>
+		</dict>
+		<key>run-ff</key>
+		<dict>
+			<key>xpos</key>
+			<integer>420</integer>
+			<key>ypos</key>
+			<integer>380</integer>
+		</dict>
+		<key>ua-ffdev</key>
+		<dict>
+			<key>xpos</key>
+			<integer>100</integer>
+			<key>ypos</key>
+			<integer>530</integer>
+		</dict>
+		<key>run-ffdev</key>
+		<dict>
+			<key>xpos</key>
+			<integer>420</integer>
+			<key>ypos</key>
+			<integer>530</integer>
+		</dict>
+		<key>ua-chrome</key>
+		<dict>
+			<key>xpos</key>
+			<integer>100</integer>
+			<key>ypos</key>
+			<integer>680</integer>
+		</dict>
+		<key>run-chrome</key>
+		<dict>
+			<key>xpos</key>
+			<integer>420</integer>
+			<key>ypos</key>
+			<integer>680</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array/>
+	<key>readme</key>
+	<string># Bookmark Manager
+
+- `bk add URL TITLE` then Return saves a link with your chosen title.
+  Example: `bk add https://example.com My Example Website`. Quotes are optional.
+- `bk add URL` fetches the HTML page title when you press Return. Failed or
+  missing titles fall back to the URL. Bare domains use HTTPS.
+- Repeat `bk add URL TITLE` to rename an existing bookmark; repeat `bk add URL`
+  to refresh its page title. Failed refreshes preserve existing titles.
+- `bk` lists titles with URLs underneath; `bk example` searches both.
+- Return opens the selected link in the default browser.
+- Right arrow opens Alfred Universal Actions, including Delete Bookmark,
+  Open with FF, Open with FF Dev, and Open with Chrome.
+- Tab opens a compact menu containing only those four bookmark actions.
+- Command-C copies the selected URL.
+
+The right-arrow menu is Alfred's native Universal Actions list, so built-in
+and other installed actions can also appear. If right arrow is disabled in
+Alfred Preferences → Features → Universal Actions, enable its keyboard trigger
+or use Alfred's configured Universal Actions shortcut. Global preferences are
+not changed by this workflow. URL actions also appear for URLs outside this
+workflow; Delete Bookmark only deletes a matching saved bookmark.
+
+Bookmarks are stored in `bookmarks.sqlite3` under Alfred's workflow data folder,
+usually `~/Library/Application Support/Alfred/Workflow Data/org.csaborio.alfred.bookmarks`.
+This database is local to this Mac and is not published by the code sync script.
+Back it up separately if desired. SQLite transactions protect concurrent updates.
+Duplicate URLs are ignored after basic scheme/host normalization. Path, query,
+and fragment are preserved. Deleting a bookmark is immediate.
+
+Only HTTP/HTTPS URLs without embedded credentials are accepted. URLs are passed
+as process arguments, never interpolated into shell code. Page HTML is fetched only when saving without a supplied title, never during
+listing or typing. Fetches have a six-second timeout, five-redirect limit, and
+1 MiB response limit. JavaScript-only titles and login-required pages may fall
+back to the URL. Existing bookmarks are preserved by an automatic database
+migration; re-add a URL to give an old bookmark a title. Firefox, Firefox Developer Edition,
+and Google Chrome are opened from their standard /Applications locations.
+
+Implemented with macOS /usr/bin/python3 and standard libraries. Run tests with
+`/usr/bin/python3 -B test_bookmarks.py`. Tests cover saving, duplicates, filtering,
+deleting, URL validation, exact browser commands (mocked), and workflow graph
+connections. Browser launches are not exercised by automated tests.
+
+Alfred reference: https://www.alfredapp.com/help/workflows/inputs/script-filter/json/
+Universal Actions: https://www.alfredapp.com/help/workflows/triggers/universal-action/
+</string>
+</dict>
+</plist>

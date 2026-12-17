@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Script Editor Runner</string>
+	<key>bundleid</key>
+	<string>org.csaborio.alfred.script-runner</string>
+	<key>createdby</key>
+	<string>Christian Saborio</string>
+	<key>description</key>
+	<string>Browse and run scripts from the iCloud Script Editor folder.</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>disabled</key>
+	<false/>
+	<key>version</key>
+	<string>1.0</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>uid</key>
+			<string>list</string>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>version</key>
+			<integer>3</integer>
+			<key>config</key>
+			<dict>
+				<key>keyword</key>
+				<string>scripts</string>
+				<key>withspace</key>
+				<true/>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>queuedelaycustom</key>
+				<integer>1</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>title</key>
+				<string>Run a Script Editor script</string>
+				<key>subtext</key>
+				<string>Browse scripts; Return runs the selected script</string>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>/usr/bin/python3 -B runner.py list "$@"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>type</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>concurrently</key>
+				<false/>
+			</dict>
+		</dict>
+		<dict>
+			<key>uid</key>
+			<string>run</string>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>version</key>
+			<integer>2</integer>
+			<key>config</key>
+			<dict>
+				<key>script</key>
+				<string>/usr/bin/python3 -B runner.py run "$@"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>concurrently</key>
+				<false/>
+			</dict>
+		</dict>
+	</array>
+	<key>connections</key>
+	<dict>
+		<key>list</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>run</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>uidata</key>
+	<dict>
+		<key>list</key>
+		<dict>
+			<key>xpos</key>
+			<integer>100</integer>
+			<key>ypos</key>
+			<integer>100</integer>
+		</dict>
+		<key>run</key>
+		<dict>
+			<key>xpos</key>
+			<integer>400</integer>
+			<key>ypos</key>
+			<integer>100</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array/>
+	<key>readme</key>
+	<string># Script Editor Runner
+
+Type `scripts` to list scripts, then type part of the filename or subfolder to
+filter. Press Return to run the selected script. Script extensions remain visible
+so source and compiled files with the same name can be distinguished.
+
+Source: `/Users/csaborio/Library/Mobile Documents/com~apple~ScriptEditor2/Documents`
+
+Includes .scpt, .applescript, .scptd bundles, JavaScript for Automation (.js), and
+script applications (.app), recursively. Hidden files and symlinks are excluded.
+AppleScript and JXA run through macOS osascript; apps launch with open. No shell
+interpolation or external packages. Listing never executes scripts. Scripts are
+not passed any arguments. Scripts requiring arguments must be adapted separately.
+
+Download cloud-only files in Finder first if execution fails. macOS may ask Alfred
+to control apps used by your scripts; grant the permissions those scripts require.
+Failures appear in Alfred's debugger and trigger a notification; full details are
+in last-error.txt under Alfred's workflow cache directory. Ordinary script return
+values are not displayed. Long scripts have no imposed timeout. App bundles may
+report their own errors after launch.
+
+Only run scripts you intend to execute: they retain their normal side effects.
+The workflow is maintained in the local repo and published separately to iCloud.
+</string>
+</dict>
+</plist>
